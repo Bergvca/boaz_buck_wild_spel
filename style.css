@@ -1,0 +1,129 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #1a0a2e;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: monospace;
+  padding: 10px 0;
+}
+
+#game-container {
+  position: relative;
+  border: 3px solid #4a2060;
+  box-shadow: 0 0 40px #6a00ff88;
+  width: 100%;
+  max-width: 800px;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Touch-bediening: altijd zichtbaar op touch, verborgen op muis */
+#touch-controls {
+  display: none;
+  background: #0d0620;
+  padding: 10px 14px 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  border-top: 2px solid #3a1a50;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Toon touch controls op touch-apparaten (tablet/telefoon) */
+@media (pointer: coarse) {
+  #touch-controls { display: flex; }
+  body { align-items: flex-start; padding: 0; }
+}
+
+/* D-pad */
+#dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.dpad-top { display: flex; justify-content: center; }
+.dpad-mid { display: flex; align-items: center; gap: 4px; }
+.dpad-gap { width: 60px; }
+
+/* Midden (start/muziek) */
+#center-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+/* Aanvalknoppen */
+#action-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.action-top,
+.action-bot {
+  display: flex;
+  gap: 4px;
+}
+
+/* Basis touch-knop */
+.touch-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+  background: rgba(50, 30, 70, 0.85);
+  color: #fff;
+  font-size: 20px;
+  font-family: monospace;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  gap: 2px;
+  transition: background 0.06s, border-color 0.06s;
+}
+
+.touch-btn span {
+  font-size: 9px;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.touch-btn.small {
+  width: 52px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+/* Kleuren per type */
+.touch-btn.attack  { background: rgba(20, 80, 40, 0.85);  border-color: #44cc66; }
+.touch-btn.heavy   { background: rgba(20, 50, 90, 0.85);  border-color: #4488cc; }
+.touch-btn.special { background: rgba(90, 70, 10, 0.85);  border-color: #ffcc00; }
+.touch-btn.block   { background: rgba(20, 60, 80, 0.85);  border-color: #44aacc; }
+
+/* Ingedrukt effect */
+.touch-btn:active,
+.touch-btn.pressed {
+  background: rgba(140, 100, 200, 0.95) !important;
+  border-color: #fff !important;
+  transform: scale(0.93);
+}

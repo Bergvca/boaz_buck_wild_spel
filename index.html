@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Buck Wild vs Rudy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+    <div id="touch-controls">
+      <!-- Links: D-pad -->
+      <div id="dpad">
+        <div class="dpad-top">
+          <button class="touch-btn" id="btn-up">▲<span>Spring</span></button>
+        </div>
+        <div class="dpad-mid">
+          <button class="touch-btn" id="btn-left">◀</button>
+          <div class="dpad-gap"></div>
+          <button class="touch-btn" id="btn-right">▶</button>
+        </div>
+      </div>
+
+      <!-- Midden: start/muziek knoppen -->
+      <div id="center-btns">
+        <button class="touch-btn small" id="btn-start">START</button>
+        <button class="touch-btn small" id="btn-music">♪</button>
+      </div>
+
+      <!-- Rechts: aanvalsknoppen -->
+      <div id="action-pad">
+        <div class="action-top">
+          <button class="touch-btn special" id="btn-special">★<span>WILD!</span></button>
+          <button class="touch-btn block"   id="btn-block">🛡<span>Blok</span></button>
+        </div>
+        <div class="action-bot">
+          <button class="touch-btn heavy"  id="btn-heavy">✊<span>Zwaar</span></button>
+          <button class="touch-btn attack" id="btn-attack">⚔<span>Aanval</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game/constants.js"></script>
+  <script src="game/input.js"></script>
+  <script src="game/audio.js"></script>
+  <script src="game/sprites.js"></script>
+  <script src="game/Fighter.js"></script>
+  <script src="game/Buck.js"></script>
+  <script src="game/Rudy.js"></script>
+  <script src="game/ui.js"></script>
+  <script src="game/touch.js"></script>
+  <script src="game/main.js"></script>
+</body>
+</html>
